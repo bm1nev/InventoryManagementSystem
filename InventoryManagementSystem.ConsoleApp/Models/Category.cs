@@ -1,4 +1,4 @@
-namespace InventoryManagementSystem.Domain.Models;
+namespace InventoryManagementSystem.ConsoleApp.Models;
 
 public class Category
 {
