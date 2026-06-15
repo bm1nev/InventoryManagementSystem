@@ -26,5 +26,24 @@ public class Product
         Quantity = quantity;
         Category = category;
         CreatedAt = DateTime.UtcNow;
-    } 
+    }
+    
+    public void IncreaseStock( int amount)
+    {
+      if ( amount <= 0 )
+          throw new ArgumentException($"{nameof(amount)} cannot be zero or negative.", nameof(amount));
+
+      Quantity += amount;
+            
+    }
+    
+    public void DecreaseStock( int amount)
+    {
+      if ( amount <= 0 )
+          throw new ArgumentException($"{nameof(amount)} cannot be zero or negative.", nameof(amount));
+      if ( amount > Quantity )
+          throw new ArgumentException($"{nameof(amount)}  insufficient stock available", nameof(amount));
+      
+      Quantity -= amount;
+    }
 }
